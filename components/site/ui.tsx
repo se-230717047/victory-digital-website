@@ -1,12 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { siteContent, IMAGES } from "@/lib/site-content";
+import type { Service } from "@/lib/services";
+
+const SiteContext = createContext<{ selectedService: Service | ""; setSelectedService: (service: Service | "") => void } | null>(null);
+
+export function SiteProvider({ children }: { children: ReactNode }) {
+  const [selectedService, setSelectedService] = useState<Service | "">("");
+  return <SiteContext.Provider value={{ selectedService, setSelectedService }}>{children}</SiteContext.Provider>;
+}
 
 export function useSite() {
   const { locale, setLocale } = useLanguage();
-  return { c: siteContent[locale], locale, setLocale };
+  const site = useContext(SiteContext);
+  if (!site) throw new Error("useSite must be used within SiteProvider");
+  return { c: siteContent[locale], locale, setLocale, ...site };
 }
 
 /** .reveal sınıflı öğeler görünür alana girince belirir. */

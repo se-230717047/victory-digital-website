@@ -3,30 +3,30 @@
 import { useSite, Arrow, Figure } from "./ui";
 import { CONTACT_EMAIL } from "@/lib/site-content";
 
-function Title({ a, em, b, className = "h-section" }: { a: string; em: string; b?: string; className?: string }) {
+function Title({ a, em, b, highlight = false, className = "h-section" }: { a: string; em: string; b?: string; highlight?: boolean; className?: string }) {
   return (
     <h2 className={`display ${className}`}>
-      {a} <em>{em}</em>
+      {a} {highlight ? <em>{em}</em> : em}
       {b ? <> {b}</> : null}
     </h2>
   );
 }
 
 export function Hero() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const h = c.hero;
   return (
     <section className="hero" id="top">
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <p className="eyebrow reveal">{h.eyebrow}</p>
-            <h1 className="display h-hero reveal">
+            <p className="eyebrow">{h.eyebrow}</p>
+            <h1 className="display h-hero">
               {h.titleA} <em>{h.titleEm}</em> {h.titleB}
             </h1>
-            <p className="lead reveal">{h.sub}</p>
-            <div className="hero-actions reveal">
-              <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}`}>
+            <p className="lead">{h.sub}</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("other")}>
                 {h.primary} <Arrow />
               </a>
               <a className="btn" href="#services">
@@ -34,12 +34,12 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <div className="reveal">
-            <Figure name="hero" alt={c.imageAlt.hero} label="01 · Hero" ratio="1 / 1" priority />
+          <div>
+            <Figure name="hero" alt={c.imageAlt.hero} label="01 · Hero" ratio="4 / 5" priority />
           </div>
         </div>
 
-        <dl className="facts reveal">
+        <dl className="facts">
           {h.facts.map((f) => (
             <div key={f.k}>
               <dt>{f.k}</dt>
@@ -47,7 +47,7 @@ export function Hero() {
             </div>
           ))}
         </dl>
-        <p className="hero-note reveal">{h.note}</p>
+        <p className="hero-note">{h.note}</p>
       </div>
     </section>
   );
@@ -64,6 +64,7 @@ export function ServiceIndex() {
             <p className="eyebrow reveal">{x.eyebrow}</p>
             <h2 className="display h-sub reveal">{x.title}</h2>
           </div>
+          <p className="lead reveal">{x.lead}</p>
         </div>
         <ul className="index-list reveal">
           {x.items.map((it) => (
@@ -84,22 +85,22 @@ export function ServiceIndex() {
   );
 }
 
-export function CourseCreators() {
-  const { c } = useSite();
+export function MetaAds() {
+  const { c, setSelectedService } = useSite();
   const x = c.course;
   return (
-    <section className="section" id="course-creators">
+    <section className="section" id="meta-ads">
       <div className="wrap">
         <div className="svc-head">
           <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
+            <p className="eyebrow reveal"><span>{x.eyebrow.split("Meta Ads")[0]}<span lang="en">Meta Ads</span>{x.eyebrow.split("Meta Ads")[1]}</span></p>
             <div className="reveal">
               <Title a={x.titleA} em={x.titleEm} />
             </div>
             <p className="lead reveal">{x.lead}</p>
           </div>
           <div className="reveal">
-            <Figure name="course" alt={c.imageAlt.course} label="02 · Course creators" />
+            <Figure name="course" alt={c.imageAlt.course} label="01 · Meta Ads" />
           </div>
         </div>
 
@@ -108,13 +109,13 @@ export function CourseCreators() {
           {x.paths.map((p, i) => (
             <div className="path" key={p.title}>
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <h4>{p.title}</h4>
+              <h3>{p.title}</h3>
               <p>{p.text}</p>
             </div>
           ))}
         </div>
 
-        <div className="split row-gap">
+        <div className="split row-gap meta-details">
           <div className="reveal">
             <p className="list-title">{x.doTitle}</p>
             <ul className="check-list">
@@ -128,13 +129,13 @@ export function CourseCreators() {
               <p className="list-title">{x.priceTitle}</p>
               <p className="price-figure">
                 {x.priceMain}
-                <em>{x.pricePlus}</em>
+                <span>{x.pricePlus}</span>
               </p>
             </div>
             <p>{x.priceText}</p>
             <p className="fit">{x.fit}</p>
             <div>
-              <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}?subject=Course%20growth`}>
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("meta-ads")}>
                 {x.cta} <Arrow />
               </a>
             </div>
@@ -145,57 +146,22 @@ export function CourseCreators() {
   );
 }
 
-export function MetaAds() {
-  const { c } = useSite();
-  const x = c.meta_ads;
-  return (
-    <section className="section" id="meta-ads">
-      <div className="wrap">
-        <div className="svc-head svc-head-flip">
-          <div className="reveal">
-            <Figure name="meta" alt={c.imageAlt.meta} label="03 · Meta Ads" />
-          </div>
-          <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
-            <div className="reveal">
-              <Title a={x.titleA} em={x.titleEm} />
-            </div>
-            <p className="lead reveal">{x.lead}</p>
-          </div>
-        </div>
-        <div className="pillars reveal">
-          {x.pillars.map((p, i) => (
-            <div className="pillar" key={p.title}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <h4>{p.title}</h4>
-              <p>{p.text}</p>
-            </div>
-          ))}
-        </div>
-        <p className="fit row-gap reveal" style={{ borderTop: 0, paddingTop: 0, marginTop: 40 }}>
-          {x.for}
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export function AISystems() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const x = c.ai;
   return (
     <section className="section" id="ai-systems">
       <div className="wrap">
         <div className="svc-head">
           <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
+            <p className="eyebrow reveal"><span>{x.eyebrow.split("AI")[0]}<span lang="en">AI</span>{x.eyebrow.split("AI")[1]}</span></p>
             <div className="reveal">
               <Title a={x.titleA} em={x.titleEm} b={x.titleB} />
             </div>
             <p className="lead reveal">{x.lead}</p>
           </div>
           <div className="reveal">
-            <Figure name="ai" alt={c.imageAlt.ai} label="04 · AI systems" />
+            <Figure name="ai" alt={c.imageAlt.ai} label="02 · AI systems" />
           </div>
         </div>
 
@@ -218,7 +184,7 @@ export function AISystems() {
               ))}
             </ul>
             <div style={{ marginTop: 32 }}>
-              <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}?subject=AI%20workflow`}>
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("ai-systems")}>
                 {x.cta} <Arrow />
               </a>
             </div>
@@ -234,19 +200,22 @@ export function AISystems() {
 }
 
 export function LocalSEO() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const x = c.seo;
   return (
     <section className="section seo" id="local-seo">
       <div className="wrap section-inner">
         <div>
-          <p className="eyebrow reveal">{x.eyebrow}</p>
+          <p className="eyebrow reveal"><span lang="en">{x.eyebrow}</span></p>
           <div className="reveal">
             <Title a={x.titleA} em={x.titleEm} b={x.titleB} />
           </div>
           <p className="lead reveal" style={{ marginTop: 28 }}>
             {x.lead}
           </p>
+          <div className="reveal" style={{ marginTop: 32 }}>
+            <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("local-seo")}>{x.cta} <Arrow /></a>
+          </div>
         </div>
         <ul className="check-list reveal">
           {x.points.map((p) => (
@@ -263,21 +232,20 @@ export function Process() {
   const x = c.process;
   return (
     <section className="section" id="process">
-      <div className="wrap">
-        <div className="index-head">
-          <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
-            <h2 className="display h-sub reveal">{x.title}</h2>
-          </div>
-          <div className="reveal">
-            <Figure name="about" alt={c.imageAlt.about} label="05 · Process" />
+      <div className="wrap process-layout">
+        <div className="process-intro">
+          <p className="eyebrow reveal">{x.eyebrow}</p>
+          <h2 className="display h-sub reveal">{x.title}</h2>
+          <p className="lead reveal">{x.description}</p>
+          <div className="reveal process-figure">
+            <Figure name="about" alt={c.imageAlt.about} label="Process" />
           </div>
         </div>
-        <ol className="steps reveal">
-          {x.steps.map((s) => (
+        <ol className="process-list reveal">
+          {x.steps.map((s, i) => (
             <li key={s.title}>
-              <h4>{s.title}</h4>
-              <p>{s.text}</p>
+              <span className="process-number">{String(i + 1).padStart(2, "0")}</span>
+              <div><h3>{s.title}</h3><p>{s.text}</p></div>
             </li>
           ))}
         </ol>
@@ -292,9 +260,15 @@ export function FAQ() {
   return (
     <section className="section" id="faq">
       <div className="wrap split">
-        <div>
+        <div className="faq-side">
           <p className="eyebrow reveal">{x.eyebrow}</p>
-          <h2 className="display h-sub reveal">{x.title}</h2>
+          <h2 className="display h-section reveal">{x.title}</h2>
+          <p className="faq-more reveal">
+            {x.more}{" "}
+            <a className="link-arrow" href="#contact">
+              {x.moreCta} <Arrow />
+            </a>
+          </p>
         </div>
         <div className="faq reveal">
           {x.items.map((it) => (

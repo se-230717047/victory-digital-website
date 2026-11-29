@@ -21,9 +21,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.victorydgtl.com"),
   title: "Victory Digital — Growth systems for course creators and service businesses",
   description:
     "Meta Ads for online course creators, AI agents for small teams and Local SEO for local businesses. A small, hands-on growth studio.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Victory Digital",
     description:
@@ -31,7 +35,33 @@ export const metadata: Metadata = {
     url: "https://www.victorydgtl.com",
     siteName: "Victory Digital",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Victory Digital — Growth systems for course creators and service businesses",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Victory Digital — Growth systems for course creators and service businesses",
+    description:
+      "Meta Ads for online course creators, AI agents for small teams and Local SEO for local businesses. A small, hands-on growth studio.",
+    images: ["/opengraph-image"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Victory Digital",
+  url: "https://www.victorydgtl.com",
+  email: "hello@victorydgtl.com",
+  logo: "https://www.victorydgtl.com/brand/mark.svg",
+  description:
+    "Meta Ads for online course creators, AI agents for small teams and Local SEO for local businesses.",
 };
 
 export default function RootLayout({
@@ -42,6 +72,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

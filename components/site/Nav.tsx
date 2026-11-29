@@ -15,6 +15,15 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`}>
       <div className="wrap nav-inner">
@@ -23,7 +32,7 @@ export default function Nav() {
           Victory Digital
         </a>
 
-        <nav aria-label="Main">
+        <nav aria-label={locale === "tr" ? "Ana menü" : "Main"}>
           <ul className="nav-links">
             {c.nav.links.map((l) => (
               <li key={l.href}>
@@ -34,7 +43,7 @@ export default function Nav() {
         </nav>
 
         <div className="nav-right">
-          <div className="lang" role="group" aria-label="Language">
+          <div className="lang" role="group" aria-label={locale === "tr" ? "Dil" : "Language"}>
             <button type="button" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>
               EN
             </button>
@@ -60,7 +69,7 @@ export default function Nav() {
       <div id="mobile-menu" className={`mobile-menu${open ? " open" : ""}`}>
         <div className="wrap">
           <ul>
-            {[...c.nav.links, { href: "#contact", label: c.nav.cta }].map((l) => (
+            {c.nav.links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)}>
                   {l.label}
@@ -68,6 +77,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+          <a href="#contact" className="btn btn-primary mobile-menu-cta" onClick={() => setOpen(false)}>{c.nav.cta}</a>
         </div>
       </div>
     </header>
