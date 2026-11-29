@@ -9,7 +9,7 @@ type Status = "idle" | "loading" | "ok" | "err";
 export default function Contact() {
   const { c } = useSite();
   const x = c.contact;
-  const [form, setForm] = useState({ name: "", email: "", businessType: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", businessType: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
 
   const set = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -26,7 +26,7 @@ export default function Contact() {
       });
       if (!res.ok) throw new Error();
       setStatus("ok");
-      setForm({ name: "", email: "", businessType: "", message: "" });
+      setForm({ name: "", email: "", businessType: "", message: "", website: "" });
     } catch {
       setStatus("err");
     }
@@ -51,10 +51,41 @@ export default function Contact() {
         </div>
 
         <form className="form reveal" onSubmit={submit}>
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "-9999px",
+              width: "1px",
+              height: "1px",
+              opacity: 0,
+              overflow: "hidden",
+              pointerEvents: "none",
+            }}
+          >
+            <label htmlFor="f-website">Website</label>
+            <input
+              id="f-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.website}
+              onChange={set}
+            />
+          </div>
           <div className="two">
             <div className="field">
               <label htmlFor="f-name">{x.name}</label>
-              <input id="f-name" name="name" required autoComplete="name" value={form.name} onChange={set} />
+              <input
+                id="f-name"
+                name="name"
+                required
+                maxLength={100}
+                autoComplete="name"
+                value={form.name}
+                onChange={set}
+              />
             </div>
             <div className="field">
               <label htmlFor="f-email">{x.email}</label>
@@ -63,6 +94,7 @@ export default function Contact() {
                 name="email"
                 type="email"
                 required
+                maxLength={200}
                 autoComplete="email"
                 value={form.email}
                 onChange={set}
@@ -74,6 +106,7 @@ export default function Contact() {
             <input
               id="f-business"
               name="businessType"
+              maxLength={100}
               placeholder={x.businessPh}
               value={form.businessType}
               onChange={set}
@@ -85,6 +118,7 @@ export default function Contact() {
               id="f-message"
               name="message"
               required
+              maxLength={3000}
               placeholder={x.messagePh}
               value={form.message}
               onChange={set}

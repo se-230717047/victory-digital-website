@@ -1,11 +1,10 @@
-"use server";
+// NOT: Chatbot API'si şu an kapalıdır (CHATBOT_ENABLED !== "true" iken 404 döner).
+// Açmak için CHATBOT_ENABLED=true ve OPENAI_API_KEY tanımlanmalıdır.
+// Üretimde açmadan önce kalıcı rate limit (Upstash/Vercel KV), küfür filtresi düzeltmesi
+// ve system prompt güncellemesi yapılmalıdır.
 
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
-
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-});
 
 // ─── Rate Limiting (IP Bazlı - Dakikalık) ───────────────────────────────────
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 dakika
@@ -17,19 +16,18 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const DAILY_LIMIT = 30; // Günde max 30 mesaj per IP
 const dailyUsageMap = new Map<string, { count: number; resetTime: number }>();
 
-// Her 5 dakikada süresi dolmuş kayıtları temizle (bellek sızıntısı önleme)
-setInterval(() => {
-    const now = Date.now();
-    for (const [key, value] of rateLimitMap.entries()) {
-        if (now > value.resetTime) rateLimitMap.delete(key);
+function cleanupExpiredRecords(
+    map: Map<string, { count: number; resetTime: number }>,
+    now: number
+): void {
+    for (const [key, value] of map.entries()) {
+        if (now > value.resetTime) map.delete(key);
     }
-    for (const [key, value] of dailyUsageMap.entries()) {
-        if (now > value.resetTime) dailyUsageMap.delete(key);
-    }
-}, 5 * 60 * 1000);
+}
 
 function isRateLimited(ip: string): boolean {
     const now = Date.now();
+    cleanupExpiredRecords(rateLimitMap, now);
     const record = rateLimitMap.get(ip);
 
     if (!record || now > record.resetTime) {
@@ -43,6 +41,7 @@ function isRateLimited(ip: string): boolean {
 
 function checkDailyLimit(ip: string): { allowed: boolean; remaining: number } {
     const now = Date.now();
+    cleanupExpiredRecords(dailyUsageMap, now);
     const record = dailyUsageMap.get(ip);
 
     // Gece yarısına kadar süre hesapla
@@ -66,26 +65,42 @@ function checkDailyLimit(ip: string): { allowed: boolean; remaining: number } {
 }
 
 // ─── İzin Verilen Origin'ler ────────────────────────────────────────────────
-const ALLOWED_ORIGINS = [
+const BASE_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "https://victorydgtl.com",
     "https://www.victorydgtl.com",
 ];
 
-function isAllowedOrigin(request: NextRequest): boolean {
-    const origin = request.headers.get("origin");
-    const referer = request.headers.get("referer");
+function getAllowedOrigins(): Set<string> {
+    const allowed = new Set(BASE_ALLOWED_ORIGINS);
+    const vercelUrl = process.env.VERCEL_URL?.trim();
+    if (vercelUrl) {
+        const host = vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+        if (host) {
+            allowed.add(`https://${host}`);
+        }
+    }
+    return allowed;
+}
 
+function isAllowedOrigin(request: NextRequest): boolean {
+    const allowed = getAllowedOrigins();
+    const origin = request.headers.get("origin");
     if (origin) {
-        if (ALLOWED_ORIGINS.some((allowed) => origin.startsWith(allowed))) return true;
-        if (origin.endsWith(".vercel.app")) return true;
-        return false;
+        try {
+            return allowed.has(new URL(origin).origin);
+        } catch {
+            return false;
+        }
     }
 
+    const referer = request.headers.get("referer");
     if (referer) {
-        if (ALLOWED_ORIGINS.some((allowed) => referer.startsWith(allowed))) return true;
-        if (referer.includes(".vercel.app")) return true;
-        return false;
+        try {
+            return allowed.has(new URL(referer).origin);
+        } catch {
+            return false;
+        }
     }
 
     return false;
@@ -188,6 +203,18 @@ const MAX_MESSAGES_COUNT = 20;
 
 export async function POST(request: NextRequest) {
     try {
+        if (process.env.CHATBOT_ENABLED !== "true") {
+            return NextResponse.json({ error: "Not found" }, { status: 404 });
+        }
+
+        const apiKey = process.env.OPENAI_API_KEY?.trim();
+        if (!apiKey) {
+            return NextResponse.json(
+                { error: "OpenAI API key is not configured" },
+                { status: 503 }
+            );
+        }
+
         // 1) Origin / Referer kontrolü
         if (!isAllowedOrigin(request)) {
             return NextResponse.json(
@@ -272,15 +299,8 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        // 8) API key kontrolü
-        if (!process.env.OPENAI_API_KEY) {
-            return NextResponse.json(
-                { error: "OpenAI API key is not configured" },
-                { status: 500 }
-            );
-        }
-
-        // 9) OpenAI isteği
+        // 8) OpenAI istemcisi ve isteği
+        const openai = new OpenAI({ apiKey });
         const completion = await openai.chat.completions.create({
             model: "gpt-4o-mini",
             messages: [
