@@ -5,7 +5,6 @@ import Contact from "@/components/site/Contact";
 import {
   Hero,
   ServiceIndex,
-  CourseCreators,
   MetaAds,
   AISystems,
   LocalSEO,
@@ -32,7 +31,6 @@ function HomeContent() {
       <main id="main">
         <Hero />
         <ServiceIndex />
-        <CourseCreators />
         <MetaAds />
         <AISystems />
         <LocalSEO />

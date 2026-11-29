@@ -778,10 +778,8 @@ a {
   margin: 0;
 }
 
-.price-figure em {
+.price-figure span {
   display: block;
-  font-style: normal;
-  color: var(--blue);
 }
 
 .price p {
@@ -791,38 +789,6 @@ a {
 
 .price .price-figure {
   color: var(--ink);
-}
-
-.price-wide {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-}
-
-.price-body {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-@media (max-width: 860px) {
-  .price-wide {
-    grid-template-columns: 1fr;
-  }
-}
-
-.svc-head-flip {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-}
-
-@media (max-width: 860px) {
-  .svc-head-flip {
-    grid-template-columns: 1fr;
-  }
-  .svc-head-flip > :first-child {
-    order: 2;
-  }
 }
 
 .fit {
@@ -835,75 +801,6 @@ a {
 
 .row-gap {
   margin-top: clamp(48px, 7vw, 88px);
-}
-
-/* pillars (Meta Ads) */
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--ink);
-}
-
-.pillar {
-  padding: 28px 24px 8px 0;
-}
-
-.pillar + .pillar {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-
-.pillar h3 {
-  margin: 0 0 10px;
-  font-family: var(--f-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.pillar p {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 16px;
-}
-
-.pillar .num {
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  color: var(--blue);
-  display: block;
-  margin-bottom: 18px;
-}
-
-@media (max-width: 980px) {
-  .pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pillar:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .pillar:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-    margin-top: 24px;
-  }
-}
-
-@media (max-width: 560px) {
-  .pillars {
-    grid-template-columns: 1fr;
-  }
-  .pillar,
-  .pillar + .pillar {
-    padding: 24px 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    margin-top: 0;
-  }
-  .pillar:first-child {
-    border-top: 0;
-  }
 }
 
 /* AI istatistikler */
@@ -1008,71 +905,25 @@ a {
 }
 
 /* süreç */
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.process-layout {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  counter-reset: step;
-  border-top: 1px solid var(--ink);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: start;
 }
 
-.steps li {
-  padding: 28px 24px 0 0;
-  counter-increment: step;
-}
-
-.steps li + li {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-
-.steps li::before {
-  content: counter(step, decimal-leading-zero);
-  display: block;
-  font-family: var(--f-display);
-  font-size: clamp(2.6rem, 4vw, 3.6rem);
-  font-weight: 500;
-  color: var(--blue);
-  line-height: 1;
-  margin-bottom: 20px;
-}
-
-.steps h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.steps p {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 16px;
-}
+.process-intro { position: sticky; top: 100px; }
+.process-intro .lead { margin-top: 24px; }
+.process-figure { margin-top: 32px; }
+.process-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.process-list li { display: grid; grid-template-columns: 76px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.process-number { font-family: var(--f-mono); font-size: clamp(2rem, 3vw, 3rem); line-height: 1; color: var(--blue); }
+.process-list h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.process-list p { margin: 0; color: var(--ink-2); font-size: 16px; }
 
 @media (max-width: 860px) {
-  .steps {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 32px;
-  }
-  .steps li:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-@media (max-width: 520px) {
-  .steps {
-    grid-template-columns: 1fr;
-    border-top: 0;
-  }
-  .steps li,
-  .steps li + li {
-    padding: 24px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
+  .process-layout { grid-template-columns: 1fr; }
+  .process-intro { position: static; }
 }
 
 /* SSS */

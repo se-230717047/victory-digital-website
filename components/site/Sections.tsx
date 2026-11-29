@@ -3,10 +3,10 @@
 import { useSite, Arrow, Figure } from "./ui";
 import { CONTACT_EMAIL } from "@/lib/site-content";
 
-function Title({ a, em, b, className = "h-section" }: { a: string; em: string; b?: string; className?: string }) {
+function Title({ a, em, b, highlight = false, className = "h-section" }: { a: string; em: string; b?: string; highlight?: boolean; className?: string }) {
   return (
     <h2 className={`display ${className}`}>
-      {a} <em>{em}</em>
+      {a} {highlight ? <em>{em}</em> : em}
       {b ? <> {b}</> : null}
     </h2>
   );
@@ -84,11 +84,11 @@ export function ServiceIndex() {
   );
 }
 
-export function CourseCreators() {
+export function MetaAds() {
   const { c, setSelectedService } = useSite();
   const x = c.course;
   return (
-    <section className="section" id="course-creators">
+    <section className="section" id="meta-ads">
       <div className="wrap">
         <div className="svc-head">
           <div>
@@ -99,7 +99,7 @@ export function CourseCreators() {
             <p className="lead reveal">{x.lead}</p>
           </div>
           <div className="reveal">
-            <Figure name="course" alt={c.imageAlt.course} label="02 · Course creators" />
+            <Figure name="course" alt={c.imageAlt.course} label="01 · Meta Ads" />
           </div>
         </div>
 
@@ -128,55 +128,17 @@ export function CourseCreators() {
               <p className="list-title">{x.priceTitle}</p>
               <p className="price-figure">
                 {x.priceMain}
-                <em>{x.pricePlus}</em>
+                <span>{x.pricePlus}</span>
               </p>
             </div>
             <p>{x.priceText}</p>
             <p className="fit">{x.fit}</p>
             <div>
-              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("course-creators")}>
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("meta-ads")}>
                 {x.cta} <Arrow />
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function MetaAds() {
-  const { c, setSelectedService } = useSite();
-  const x = c.meta_ads;
-  return (
-    <section className="section" id="meta-ads">
-      <div className="wrap">
-        <div className="svc-head svc-head-flip">
-          <div className="reveal">
-            <Figure name="meta" alt={c.imageAlt.meta} label="03 · Meta Ads" />
-          </div>
-          <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
-            <div className="reveal">
-              <Title a={x.titleA} em={x.titleEm} />
-            </div>
-            <p className="lead reveal">{x.lead}</p>
-          </div>
-        </div>
-        <div className="pillars reveal">
-          {x.pillars.map((p, i) => (
-            <div className="pillar" key={p.title}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </div>
-          ))}
-        </div>
-        <p className="fit row-gap reveal" style={{ borderTop: 0, paddingTop: 0, marginTop: 40 }}>
-          {x.for}
-        </p>
-        <div className="reveal">
-          <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("meta-ads")}>{x.cta} <Arrow /></a>
         </div>
       </div>
     </section>
@@ -198,7 +160,7 @@ export function AISystems() {
             <p className="lead reveal">{x.lead}</p>
           </div>
           <div className="reveal">
-            <Figure name="ai" alt={c.imageAlt.ai} label="04 · AI systems" />
+            <Figure name="ai" alt={c.imageAlt.ai} label="02 · AI systems" />
           </div>
         </div>
 
@@ -269,21 +231,20 @@ export function Process() {
   const x = c.process;
   return (
     <section className="section" id="process">
-      <div className="wrap">
-        <div className="index-head">
-          <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
-            <h2 className="display h-sub reveal">{x.title}</h2>
-          </div>
-          <div className="reveal">
-            <Figure name="about" alt={c.imageAlt.about} label="05 · Process" />
+      <div className="wrap process-layout">
+        <div className="process-intro">
+          <p className="eyebrow reveal">{x.eyebrow}</p>
+          <h2 className="display h-sub reveal">{x.title}</h2>
+          <p className="lead reveal">{x.description}</p>
+          <div className="reveal process-figure">
+            <Figure name="about" alt={c.imageAlt.about} label="Process" />
           </div>
         </div>
-        <ol className="steps reveal">
-          {x.steps.map((s) => (
+        <ol className="process-list reveal">
+          {x.steps.map((s, i) => (
             <li key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <span className="process-number">{String(i + 1).padStart(2, "0")}</span>
+              <div><h3>{s.title}</h3><p>{s.text}</p></div>
             </li>
           ))}
         </ol>

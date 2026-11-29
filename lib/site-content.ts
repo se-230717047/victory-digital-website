@@ -9,8 +9,7 @@ const en = {
   },
   nav: {
     links: [
-      { href: "#course-creators", label: "Course creators" },
-      { href: "#meta-ads", label: "Meta Ads" },
+      { href: "#meta-ads", label: "Meta Ads for course creators" },
       { href: "#ai-systems", label: "AI systems" },
       { href: "#local-seo", label: "Local SEO" },
       { href: "#process", label: "How we work" },
@@ -24,30 +23,29 @@ const en = {
     titleA: "Paid ads and AI agents, run by people who",
     titleEm: "use them every day.",
     titleB: "",
-    sub: "We help online course creators sell directly to students they own, give owner-run teams their hours back with AI agents, and put local businesses in Google's top three. One small team handles the strategy, the creative and the build — and reports the numbers every week.",
+    sub: "We help online course creators sell directly to students they own, give owner-run teams their hours back with AI agents, and put local businesses in Google's top three. One small team handles the strategy, the creative and the build and reports the numbers every week.",
     primary: "Email us",
     secondary: "See what we do",
     facts: [
-      { k: "Operators, not theorists", v: "Our own prospecting and reply handling run on agents we built." },
+      { k: "Hands-on operators", v: "Our own prospecting and reply handling run on agents we built." },
       { k: "Your money stays yours", v: "Ad budgets are paid by you, directly to Meta." },
-      { k: "Plain numbers", v: "One short weekly report. No vanity metrics." },
+      { k: "Plain numbers", v: "One short weekly report focused on useful metrics." },
     ],
     note: "Here from one of our emails? It was found and followed up by the same kind of system we build for clients.",
   },
   index: {
     eyebrow: "What we do",
-    title: "Four services, one way of working: measured on results.",
+    title: "Three services, one way of working: measured on results.",
     items: [
-      { n: "01", href: "#course-creators", title: "Course creators", text: "Own your students instead of renting them from a marketplace." },
-      { n: "02", href: "#meta-ads", title: "Meta Ads", text: "Facebook and Instagram campaigns judged on revenue, not likes." },
-      { n: "03", href: "#ai-systems", title: "AI systems", text: "Agents that take repetitive work off your team's plate." },
-      { n: "04", href: "#local-seo", title: "Local SEO", text: "A top-3 spot on Google Maps for the searches that matter." },
+      { n: "01", href: "#meta-ads", title: "Meta Ads for course creators", text: "Facebook and Instagram campaigns to grow your student base and revenue." },
+      { n: "02", href: "#ai-systems", title: "AI systems", text: "Agents that take repetitive work off your team's plate." },
+      { n: "03", href: "#local-seo", title: "Local SEO", text: "A top-3 spot on Google Maps for the searches that matter." },
     ],
   },
   course: {
-    eyebrow: "01 — Course creators",
-    titleA: "Build a student base",
-    titleEm: "you own.",
+    eyebrow: "01 — Meta Ads for course creators",
+    titleA: "Meta Ads for",
+    titleEm: "course creators.",
     lead: "Marketplaces keep the customer relationship, and with subscription models your revenue per student keeps shrinking. Paying for ads into that rarely pays back. We help you grow on terms that are yours.",
     pathsTitle: "Three paths. We pick the right one with you on a call.",
     paths: [
@@ -56,34 +54,20 @@ const en = {
       { title: "A community platform", text: "Bring your best students into a paid community (Skool-style) for recurring, more predictable revenue." },
     ],
     doTitle: "What we handle",
-    do: ["Ad scripts and hooks", "Video editing", "Meta Ads account, pixel and tracking setup", "Campaign management and testing", "A short weekly report"],
+    do: ["Ad scripts, hooks and video editing", "Meta Ads account, pixel, Conversions API and tracking setup", "Campaign management, audience and budget decisions, and testing", "A weekly report on spend, cost per lead or sale, and return on ad spend"],
     priceTitle: "How we work together",
     priceMain: "Priced around",
     pricePlus: "your course.",
-    priceText: "Every course, audience and goal is different, so we don't sell fixed packages. After a short call you get a clear written proposal. Your ad budget is always paid by you directly to Meta — we never hold your ad money.",
+    priceText: "Every course, audience and goal is different, so we don't sell fixed packages. After a short call you get a clear written proposal. You always pay your ad budget directly to Meta; we never hold your ad money.",
     fit: "Best fit: instructors with an established course and 5,000+ students.",
     cta: "Talk to us about your course",
   },
-  meta_ads: {
-    eyebrow: "02 — Meta Ads",
-    titleA: "Meta Ads, measured on",
-    titleEm: "revenue.",
-    lead: "Facebook and Instagram can be your most predictable source of customers — when creative, tracking and budget decisions all point at one number. That's the only way we run them.",
-    pillars: [
-      { title: "Creative", text: "Scripts, hooks and edited video ads built to stop the scroll and make one clear offer." },
-      { title: "Setup", text: "Business Manager, pixel, Conversions API and events, so every sale is counted." },
-      { title: "Management", text: "Structured testing, audience and budget decisions every week — not set-and-forget." },
-      { title: "Reporting", text: "Spend, cost per lead or sale, and return on ad spend in one short weekly report." },
-    ],
-    for: "For course creators, coaches, clinics and local service businesses.",
-    cta: "Review your ad account",
-  },
   ai: {
-    eyebrow: "03 — AI systems",
+    eyebrow: "02 — AI systems",
     titleA: "AI agents that give your team",
     titleEm: "hours back.",
     titleB: "",
-    lead: "We pick one manual workflow — quotes, document chasing, inbox triage, re-typing data — and build an agent on top of the tools you already use. Nothing goes out without your team's approval.",
+    lead: "We pick one manual workflow, such as quotes, document chasing, inbox triage or re-typing data, and build an agent on top of the tools you already use. Nothing goes out without your team's approval.",
     stats: [
       { value: "3 weeks", label: "to a live pilot" },
       { value: "20+ h", label: "saved per month, target" },
@@ -102,17 +86,18 @@ const en = {
     cta: "Find your first workflow",
   },
   seo: {
-    eyebrow: "04 — Local SEO",
+    eyebrow: "03 — Local SEO",
     titleA: "Show up in the",
     titleEm: "top 3",
     titleB: "on Google Maps.",
-    lead: "Most people choose one of the first three results when they search for a local service. We work to put you there within 90 days — and if you're not there yet, we keep working until you are.",
+    lead: "Most people choose one of the first three results when they search for a local service. We work to put you there within 90 days. If you're not there yet, we keep working until you are.",
     points: ["Profile and category optimisation", "Local keywords and content", "Review strategy", "Monthly visibility tracking"],
     cta: "Check your Maps ranking",
   },
   process: {
     eyebrow: "How we work",
     title: "Simple, and the same for every client.",
+    description: "From the first email to a weekly report.",
     steps: [
       { title: "Email us", text: "Tell us what you sell and where you're stuck. A few lines are enough." },
       { title: "A short call", text: "We look at your numbers together and choose the one path with the best odds." },
@@ -125,7 +110,7 @@ const en = {
     title: "Asked before we start.",
     items: [
       { q: "Who pays the ad budget?", a: "You pay Meta directly from your own ad account. We never hold or mark up your ad spend." },
-      { q: "How much does it cost?", a: "It depends on the service, your goals and the scope we take on. After a short call we send a clear written proposal — no fixed packages, no surprises." },
+      { q: "How much does it cost?", a: "It depends on the service, your goals and the scope we take on. After a short call we send a clear written proposal tailored to that scope." },
       { q: "Will an AI agent message our clients on its own?", a: "No. Every workflow we build drafts actions for your team's review; nothing is sent without your approval." },
       { q: "How fast will I see results?", a: "First ad data arrives in the first one to two weeks. Meaningful decisions come after about 30 days of spend." },
       { q: "Do I need my own website or course platform?", a: "Not to start. If the right path is your own funnel or a community, we help you set it up." },
@@ -141,7 +126,7 @@ const en = {
     copy: "Copy",
     copied: "Copied",
     service: "Service",
-    services: { "course-creators": "Course creators", "meta-ads": "Meta Ads", "ai-systems": "AI systems", "local-seo": "Local SEO", other: "Other" },
+    services: { "meta-ads": "Meta Ads for course creators", "ai-systems": "AI systems", "local-seo": "Local SEO", other: "Other" },
     replyNote: "We usually reply by email within one business day.",
     locationLabel: "Based in",
     location: "Çanakkale, Turkey · working worldwide",
@@ -153,7 +138,7 @@ const en = {
     messagePh: "Your goal, or where you're stuck…",
     submit: "Send message",
     sending: "Sending…",
-    sent: "Thanks — we'll reply by email.",
+    sent: "Thanks. We'll reply by email.",
     error: "Something went wrong. Please email us directly.",
   },
   footer: {
@@ -163,7 +148,6 @@ const en = {
   imageAlt: {
     hero: "Still life of a laptop, a phone showing a rising chart and paper cards on a desk",
     course: "Home course recording setup with microphone and notebook",
-    meta: "Phone on a stand with paper arrows forming a funnel",
     ai: "Brass mail-sorting rack with cards routed by blue threads",
     about: "Open notebook sketching a four-step workflow next to a weekly performance chart",
   },
@@ -179,8 +163,7 @@ const tr: SiteContent = {
   },
   nav: {
     links: [
-      { href: "#course-creators", label: "Kurs üreticileri" },
-      { href: "#meta-ads", label: "Meta Ads" },
+      { href: "#meta-ads", label: "Kurs üreticileri için Meta Ads" },
       { href: "#ai-systems", label: "AI sistemleri" },
       { href: "#local-seo", label: "Local SEO" },
       { href: "#process", label: "Nasıl çalışıyoruz" },
@@ -198,26 +181,25 @@ const tr: SiteContent = {
     primary: "Bize yazın",
     secondary: "Ne yaptığımızı görün",
     facts: [
-      { k: "Teorisyen değil, uygulayıcı", v: "Kendi müşteri bulma ve cevap süreçlerimiz, kurduğumuz agent'larla çalışıyor." },
+      { k: "İşin içinde uygulayıcılar", v: "Kendi müşteri bulma ve cevap süreçlerimiz, kurduğumuz agent'larla çalışıyor." },
       { k: "Paranız sizde kalır", v: "Reklam bütçesini doğrudan Meta'ya siz ödersiniz." },
-      { k: "Net rakamlar", v: "Haftada bir kısa rapor. Gösteriş metriği yok." },
+      { k: "Net rakamlar", v: "Önemli metriklere odaklanan kısa bir haftalık rapor." },
     ],
     note: "Bir e-postamızdan mı geldiniz? O e-posta, müşterilerimiz için kurduğumuz türden bir sistemle bulundu ve takip edildi.",
   },
   index: {
     eyebrow: "Ne yapıyoruz",
-    title: "Dört hizmet, tek çalışma biçimi: sonuca göre ölçülür.",
+    title: "Üç hizmet, tek çalışma biçimi: sonuca göre ölçülür.",
     items: [
-      { n: "01", href: "#course-creators", title: "Kurs üreticileri", text: "Öğrencilerinizi bir platformdan kiralamak yerine onlara sahip olun." },
-      { n: "02", href: "#meta-ads", title: "Meta Ads", text: "Beğeniye değil, gelire göre değerlendirilen Facebook ve Instagram kampanyaları." },
-      { n: "03", href: "#ai-systems", title: "AI sistemleri", text: "Ekibinizin üzerindeki tekrar eden işleri alan agent'lar." },
-      { n: "04", href: "#local-seo", title: "Local SEO", text: "Önemli aramalarda Google Haritalar'da ilk 3." },
+      { n: "01", href: "#meta-ads", title: "Kurs üreticileri için Meta Ads", text: "Öğrenci kitlenizi ve gelirinizi büyütmek için Facebook ve Instagram kampanyaları." },
+      { n: "02", href: "#ai-systems", title: "AI sistemleri", text: "Ekibinizin üzerindeki tekrar eden işleri alan agent'lar." },
+      { n: "03", href: "#local-seo", title: "Local SEO", text: "Önemli aramalarda Google Haritalar'da ilk 3." },
     ],
   },
   course: {
-    eyebrow: "01 — Kurs üreticileri",
-    titleA: "Size ait bir",
-    titleEm: "öğrenci kitlesi kurun.",
+    eyebrow: "01 — Kurs üreticileri için Meta Ads",
+    titleA: "Kurs üreticileri için",
+    titleEm: "Meta Ads.",
     lead: "Platformlar müşteri ilişkisini kendinde tutuyor ve abonelik modelleriyle öğrenci başına geliriniz giderek düşüyor. Oraya reklam vermek nadiren kendini çıkarıyor. Size ait koşullarla büyümenize yardım ediyoruz.",
     pathsTitle: "Üç yol var. Doğru olanı bir görüşmede birlikte seçiyoruz.",
     paths: [
@@ -226,7 +208,7 @@ const tr: SiteContent = {
       { title: "Topluluk platformu", text: "En iyi öğrencilerinizi ücretli bir topluluğa (Skool tarzı) taşıyın; düzenli ve daha öngörülebilir gelir." },
     ],
     doTitle: "Bizim üstlendiklerimiz",
-    do: ["Reklam metinleri ve hook'lar", "Video edit", "Meta Ads hesabı, pixel ve ölçüm kurulumu", "Kampanya yönetimi ve testler", "Kısa haftalık rapor"],
+    do: ["Reklam metinleri, hook'lar ve video edit", "Meta Ads hesabı, pixel, Conversions API ve ölçüm kurulumu", "Kampanya yönetimi, kitle ve bütçe kararları ve testler", "Harcama, lead veya satış başı maliyet ve reklam getirisiyle haftalık rapor"],
     priceTitle: "Nasıl çalışıyoruz",
     priceMain: "Ücret, kursunuza",
     pricePlus: "göre belirlenir.",
@@ -234,22 +216,8 @@ const tr: SiteContent = {
     fit: "En uygun: oturmuş bir kursu ve 5.000+ öğrencisi olan eğitmenler.",
     cta: "Kursunuzu konuşalım",
   },
-  meta_ads: {
-    eyebrow: "02 — Meta Ads",
-    titleA: "Meta Ads,",
-    titleEm: "gelirle ölçülür.",
-    lead: "Kreatif, ölçüm ve bütçe kararlarının hepsi tek bir rakama baktığında Facebook ve Instagram en öngörülebilir müşteri kaynağınız olabilir. Biz reklamları yalnızca böyle yönetiyoruz.",
-    pillars: [
-      { title: "Kreatif", text: "Kaydırmayı durduran ve tek net teklif yapan metinler, hook'lar ve video reklamlar." },
-      { title: "Kurulum", text: "Business Manager, pixel, Conversions API ve event'ler; her satış sayılır." },
-      { title: "Yönetim", text: "Her hafta yapılandırılmış testler, kitle ve bütçe kararları. Kurup bırakmak yok." },
-      { title: "Raporlama", text: "Harcama, lead ya da satış başı maliyet ve reklam getirisi tek kısa haftalık raporda." },
-    ],
-    for: "Kurs üreticileri, koçlar, klinikler ve yerel hizmet işletmeleri için.",
-    cta: "Reklam hesabınızı inceleyelim",
-  },
   ai: {
-    eyebrow: "03 — AI sistemleri",
+    eyebrow: "02 — AI sistemleri",
     titleA: "Ekibinize",
     titleEm: "zaman kazandıran",
     titleB: "AI agent'lar.",
@@ -272,7 +240,7 @@ const tr: SiteContent = {
     cta: "İlk iş akışınızı bulalım",
   },
   seo: {
-    eyebrow: "04 — Local SEO",
+    eyebrow: "03 — Local SEO",
     titleA: "Google Haritalar'da",
     titleEm: "ilk 3'te",
     titleB: "görünün.",
@@ -283,6 +251,7 @@ const tr: SiteContent = {
   process: {
     eyebrow: "Nasıl çalışıyoruz",
     title: "Basit ve her müşteri için aynı.",
+    description: "İlk e-postadan haftalık rapora kadar.",
     steps: [
       { title: "Bize yazın", text: "Ne sattığınızı ve nerede takıldığınızı anlatın. Birkaç satır yeterli." },
       { title: "Kısa bir görüşme", text: "Rakamlarınıza birlikte bakıp en yüksek şansı olan tek yolu seçiyoruz." },
@@ -295,7 +264,7 @@ const tr: SiteContent = {
     title: "Başlamadan önce sorulanlar.",
     items: [
       { q: "Reklam bütçesini kim ödüyor?", a: "Kendi reklam hesabınızdan doğrudan Meta'ya siz ödüyorsunuz. Reklam harcamanızı biz tutmuyor ve üzerine ekleme yapmıyoruz." },
-      { q: "Ücret ne kadar?", a: "Hizmete, hedeflerinize ve işin kapsamına göre değişir. Kısa bir görüşmeden sonra net, yazılı bir teklif gönderiyoruz; sabit paket ve sürpriz yok." },
+      { q: "Ücret ne kadar?", a: "Hizmete, hedeflerinize ve işin kapsamına göre değişir. Kısa bir görüşmeden sonra kapsama uygun net, yazılı bir teklif gönderiyoruz." },
       { q: "AI agent müşterilerimize kendi başına mesaj atar mı?", a: "Hayır. Kurduğumuz akışlarda taslaklar ekibinizin onayına düşer; siz onaylamadan hiçbir e-posta veya teklif gönderilmez." },
       { q: "Sonuçları ne zaman görürüm?", a: "İlk reklam verileri ilk bir iki haftada gelir. Anlamlı kararlar yaklaşık 30 günlük harcamadan sonra verilir." },
       { q: "Kendi sitem ya da kurs platformum olmalı mı?", a: "Başlamak için gerekmez. Doğru yol kendi satış huniniz ya da bir topluluksa kurulumunda yardım ederiz." },
@@ -311,7 +280,7 @@ const tr: SiteContent = {
     copy: "Kopyala",
     copied: "Kopyalandı",
     service: "Hizmet",
-    services: { "course-creators": "Kurs üreticileri", "meta-ads": "Meta Ads", "ai-systems": "AI sistemleri", "local-seo": "Local SEO", other: "Diğer" },
+    services: { "meta-ads": "Kurs üreticileri için Meta Ads", "ai-systems": "AI sistemleri", "local-seo": "Local SEO", other: "Diğer" },
     replyNote: "Genelde 1 iş günü içinde e-postayla dönüyoruz.",
     locationLabel: "Konum",
     location: "Çanakkale, Türkiye · dünya genelinde çalışıyoruz",
@@ -333,7 +302,6 @@ const tr: SiteContent = {
   imageAlt: {
     hero: "Masada laptop, yükselen grafik gösteren telefon ve kâğıt kartlar",
     course: "Mikrofon ve defterle evde kurs kayıt düzeni",
-    meta: "Standda telefon ve huni oluşturan kâğıt oklar",
     ai: "Mavi iplerle kartların yönlendirildiği pirinç posta rafı",
     about: "Dört adımlı çalışma planının çizildiği açık defter ve haftalık performans grafiği",
   },
@@ -343,10 +311,9 @@ export const siteContent = { en, tr };
 export const CONTACT_EMAIL = "hello@victorydgtl.com";
 
 // Görseller hazır olunca public/site/ altına koyup buraya yolunu yazın (null = yer tutucu gösterilir).
-export const IMAGES: Record<"hero" | "course" | "meta" | "ai" | "about", string | null> = {
+export const IMAGES: Record<"hero" | "course" | "ai" | "about", string | null> = {
   hero: "/site/hero.webp",
   course: "/site/course.webp",
-  meta: "/site/meta.webp",
   ai: "/site/ai.webp",
   about: "/site/about.webp",
 };
