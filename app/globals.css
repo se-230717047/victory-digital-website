@@ -106,7 +106,7 @@ a {
   font-family: var(--f-display);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1;
+  line-height: 1.08;
   margin: 0;
   text-wrap: balance;
 }
@@ -563,7 +563,7 @@ a {
   font-size: clamp(1.6rem, 3vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .index-list .d {
@@ -774,8 +774,13 @@ a {
   font-size: clamp(2.2rem, 4.4vw, 3.4rem);
   font-weight: 500;
   letter-spacing: -0.025em;
-  line-height: 1.02;
+  line-height: 1.1;
+  padding-top: 0.08em;
   margin: 0;
+}
+
+.price .list-title {
+  margin-bottom: 28px;
 }
 
 .price-figure span {
