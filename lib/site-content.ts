@@ -36,6 +36,7 @@ const en = {
   index: {
     eyebrow: "What we do",
     title: "Three services, one way of working: measured on results.",
+    lead: "Take one, or combine them. Every engagement starts with a short call and a clear written proposal, with no fixed packages.",
     items: [
       { n: "01", href: "#meta-ads", title: "Meta Ads for course creators", text: "Facebook and Instagram campaigns to grow your student base and revenue." },
       { n: "02", href: "#ai-systems", title: "AI systems", text: "Agents that take repetitive work off your team's plate." },
@@ -108,6 +109,8 @@ const en = {
   faq: {
     eyebrow: "Questions",
     title: "Asked before we start.",
+    more: "Didn't find your answer?",
+    moreCta: "Email us",
     items: [
       { q: "Who pays the ad budget?", a: "You pay Meta directly from your own ad account. We never hold or mark up your ad spend." },
       { q: "How much does it cost?", a: "It depends on the service, your goals and the scope we take on. After a short call we send a clear written proposal tailored to that scope." },
@@ -190,6 +193,7 @@ const tr: SiteContent = {
   index: {
     eyebrow: "Ne yapıyoruz",
     title: "Üç hizmet, tek çalışma biçimi: sonuca göre ölçülür.",
+    lead: "Birini seçin ya da birleştirin. Her iş kısa bir görüşme ve net, yazılı bir teklifle başlar; sabit paket yok.",
     items: [
       { n: "01", href: "#meta-ads", title: "Kurs üreticileri için Meta Ads", text: "Öğrenci kitlenizi ve gelirinizi büyütmek için Facebook ve Instagram kampanyaları." },
       { n: "02", href: "#ai-systems", title: "AI sistemleri", text: "Ekibinizin üzerindeki tekrar eden işleri alan agent'lar." },
@@ -262,6 +266,8 @@ const tr: SiteContent = {
   faq: {
     eyebrow: "Sorular",
     title: "Başlamadan önce sorulanlar.",
+    more: "Sorunuzun cevabı burada yok mu?",
+    moreCta: "Bize yazın",
     items: [
       { q: "Reklam bütçesini kim ödüyor?", a: "Kendi reklam hesabınızdan doğrudan Meta'ya siz ödüyorsunuz. Reklam harcamanızı biz tutmuyor ve üzerine ekleme yapmıyoruz." },
       { q: "Ücret ne kadar?", a: "Hizmete, hedeflerinize ve işin kapsamına göre değişir. Kısa bir görüşmeden sonra kapsama uygun net, yazılı bir teklif gönderiyoruz." },

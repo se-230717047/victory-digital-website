@@ -64,6 +64,7 @@ export function ServiceIndex() {
             <p className="eyebrow reveal">{x.eyebrow}</p>
             <h2 className="display h-sub reveal">{x.title}</h2>
           </div>
+          <p className="lead reveal">{x.lead}</p>
         </div>
         <ul className="index-list reveal">
           {x.items.map((it) => (
@@ -259,9 +260,15 @@ export function FAQ() {
   return (
     <section className="section" id="faq">
       <div className="wrap split">
-        <div>
+        <div className="faq-side">
           <p className="eyebrow reveal">{x.eyebrow}</p>
-          <h2 className="display h-sub reveal">{x.title}</h2>
+          <h2 className="display h-section reveal">{x.title}</h2>
+          <p className="faq-more reveal">
+            {x.more}{" "}
+            <a className="link-arrow" href="#contact">
+              {x.moreCta} <Arrow />
+            </a>
+          </p>
         </div>
         <div className="faq reveal">
           {x.items.map((it) => (
