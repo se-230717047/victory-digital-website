@@ -5,10 +5,10 @@ import { useLanguage } from "@/context/LanguageContext";
 import { siteContent, IMAGES } from "@/lib/site-content";
 import type { Service } from "@/lib/services";
 
-const SiteContext = createContext<{ selectedService: Service; setSelectedService: (service: Service) => void } | null>(null);
+const SiteContext = createContext<{ selectedService: Service | ""; setSelectedService: (service: Service | "") => void } | null>(null);
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const [selectedService, setSelectedService] = useState<Service>("other");
+  const [selectedService, setSelectedService] = useState<Service | "">("");
   return <SiteContext.Provider value={{ selectedService, setSelectedService }}>{children}</SiteContext.Provider>;
 }
 

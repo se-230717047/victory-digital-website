@@ -38,7 +38,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, service: selectedService }),
+        body: JSON.stringify({ ...form, service: selectedService || "other" }),
       });
       if (!res.ok) throw new Error();
       setStatus("ok");
@@ -122,7 +122,8 @@ export default function Contact() {
           </div>
           <div className="field">
             <label htmlFor="f-service">{x.service}</label>
-            <select id="f-service" name="service" value={selectedService} onChange={(e) => setSelectedService(e.target.value as Service)}>
+            <select id="f-service" name="service" value={selectedService} onChange={(e) => setSelectedService(e.target.value as Service | "")}>
+              <option value="">{x.select}</option>
               {SERVICES.map((service) => <option key={service} value={service}>{x.services[service]}</option>)}
             </select>
           </div>
@@ -153,11 +154,11 @@ export default function Contact() {
             <button className="btn btn-primary" type="submit" disabled={status === "loading"}>
               {status === "loading" ? x.sending : x.submit} {status !== "loading" && <Arrow />}
             </button>
+            <p className="form-status reply-note">{x.replyNote}</p>
           </div>
           <p className={`form-status ${status === "ok" ? "ok" : status === "err" ? "err" : ""}`} aria-live="polite">
             {status === "ok" ? x.sent : status === "err" ? x.error : ""}
           </p>
-          <p className="form-status">{x.replyNote}</p>
         </form>
       </div>
     </section>

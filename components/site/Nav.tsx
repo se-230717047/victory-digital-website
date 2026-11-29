@@ -69,7 +69,7 @@ export default function Nav() {
       <div id="mobile-menu" className={`mobile-menu${open ? " open" : ""}`}>
         <div className="wrap">
           <ul>
-            {[...c.nav.links, { href: "#contact", label: c.nav.cta }].map((l) => (
+            {c.nav.links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)}>
                   {l.label}
@@ -77,6 +77,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+          <a href="#contact" className="btn btn-primary mobile-menu-cta" onClick={() => setOpen(false)}>{c.nav.cta}</a>
         </div>
       </div>
     </header>

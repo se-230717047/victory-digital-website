@@ -35,7 +35,7 @@ export function Hero() {
             </div>
           </div>
           <div>
-            <Figure name="hero" alt={c.imageAlt.hero} label="01 · Hero" ratio="1 / 1" priority />
+            <Figure name="hero" alt={c.imageAlt.hero} label="01 · Hero" ratio="4 / 5" priority />
           </div>
         </div>
 
@@ -93,7 +93,7 @@ export function MetaAds() {
       <div className="wrap">
         <div className="svc-head">
           <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
+            <p className="eyebrow reveal"><span>{x.eyebrow.split("Meta Ads")[0]}<span lang="en">Meta Ads</span>{x.eyebrow.split("Meta Ads")[1]}</span></p>
             <div className="reveal">
               <Title a={x.titleA} em={x.titleEm} />
             </div>
@@ -115,7 +115,7 @@ export function MetaAds() {
           ))}
         </div>
 
-        <div className="split row-gap">
+        <div className="split row-gap meta-details">
           <div className="reveal">
             <p className="list-title">{x.doTitle}</p>
             <ul className="check-list">
@@ -154,7 +154,7 @@ export function AISystems() {
       <div className="wrap">
         <div className="svc-head">
           <div>
-            <p className="eyebrow reveal">{x.eyebrow}</p>
+            <p className="eyebrow reveal"><span>{x.eyebrow.split("AI")[0]}<span lang="en">AI</span>{x.eyebrow.split("AI")[1]}</span></p>
             <div className="reveal">
               <Title a={x.titleA} em={x.titleEm} b={x.titleB} />
             </div>
@@ -206,7 +206,7 @@ export function LocalSEO() {
     <section className="section seo" id="local-seo">
       <div className="wrap section-inner">
         <div>
-          <p className="eyebrow reveal">{x.eyebrow}</p>
+          <p className="eyebrow reveal"><span lang="en">{x.eyebrow}</span></p>
           <div className="reveal">
             <Title a={x.titleA} em={x.titleEm} b={x.titleB} />
           </div>
