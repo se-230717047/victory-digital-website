@@ -157,7 +157,7 @@ const en = {
     course: "Home course recording setup with microphone and notebook",
     meta: "Phone on a stand with paper arrows forming a funnel",
     ai: "Brass mail-sorting rack with cards routed by blue threads",
-    about: "Two coffees, a notebook with a three-step sketch and a bar chart on a desk",
+    about: "Open notebook sketching a four-step workflow next to a weekly performance chart",
   },
 };
 
@@ -319,7 +319,7 @@ const tr: SiteContent = {
     course: "Mikrofon ve defterle evde kurs kayıt düzeni",
     meta: "Standda telefon ve huni oluşturan kâğıt oklar",
     ai: "Mavi iplerle kartların yönlendirildiği pirinç posta rafı",
-    about: "Masada iki kahve, üç adımlı çizim olan defter ve çubuk grafik",
+    about: "Dört adımlı çalışma planının çizildiği açık defter ve haftalık performans grafiği",
   },
 };
 

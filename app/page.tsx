@@ -21,8 +21,11 @@ export default function Home() {
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        {locale === "tr" ? "İçeriğe atla" : "Skip to content"}
+      </a>
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <ServiceIndex />
         <CourseCreators />

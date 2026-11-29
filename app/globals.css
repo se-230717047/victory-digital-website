@@ -7,13 +7,13 @@
   --paper-3: #e2dbcc;
   --ink: #15140f;
   --ink-2: #4b473e;
-  --ink-3: #7a7466;
+  --ink-3: #5f5a4f;
   --line: #d3cbbb;
   --blue: #2433d6;
   --blue-deep: #18229b;
   --blue-soft: #dfe2fb;
 
-  --f-display: var(--font-display), "Iowan Old Style", Georgia, serif;
+  --f-display: var(--font-display), system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -76,6 +76,21 @@ a {
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 101;
+  top: 16px;
+  left: 16px;
+  padding: 10px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(calc(-100% - 20px));
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 .wrap {
@@ -295,7 +310,7 @@ a {
   cursor: pointer;
   color: var(--ink-3);
   font: inherit;
-  min-height: 28px;
+  min-height: 36px;
 }
 
 .lang button[aria-pressed="true"] {
@@ -639,7 +654,7 @@ a {
   color: var(--blue);
 }
 
-.path h4 {
+.path h3 {
   font-family: var(--f-display);
   font-weight: 400;
   font-size: 1.6rem;
@@ -839,7 +854,7 @@ a {
   border-left: 1px solid var(--line);
 }
 
-.pillar h4 {
+.pillar h3 {
   margin: 0 0 10px;
   font-family: var(--f-display);
   font-size: 1.45rem;
@@ -1024,7 +1039,7 @@ a {
   margin-bottom: 20px;
 }
 
-.steps h4 {
+.steps h3 {
   margin: 0 0 8px;
   font-size: 18px;
   font-weight: 600;
@@ -1050,11 +1065,13 @@ a {
 @media (max-width: 520px) {
   .steps {
     grid-template-columns: 1fr;
+    border-top: 0;
   }
   .steps li,
   .steps li + li {
-    padding: 0;
+    padding: 24px 0 0;
     border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -1196,7 +1213,7 @@ a {
   width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 42%, transparent);
   color: var(--paper);
   font: 400 17px/1.5 var(--f-sans);
   padding: 8px 0 12px;
@@ -1211,12 +1228,13 @@ a {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: color-mix(in srgb, var(--paper) 35%, transparent);
+  color: color-mix(in srgb, var(--paper) 58%, transparent);
 }
 
 .field input:focus,
 .field textarea:focus {
-  outline: none;
+  outline: 2px solid #9aa4ff;
+  outline-offset: 4px;
   border-bottom-color: #9aa4ff;
 }
 
@@ -1265,6 +1283,11 @@ a {
 
 .footer a:hover {
   color: var(--paper);
+}
+
+.contact :focus-visible,
+.footer :focus-visible {
+  outline-color: #9aa4ff;
 }
 
 /* ---------- scroll reveal ---------- */

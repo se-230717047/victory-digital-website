@@ -20,12 +20,12 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <p className="eyebrow reveal">{h.eyebrow}</p>
-            <h1 className="display h-hero reveal">
+            <p className="eyebrow">{h.eyebrow}</p>
+            <h1 className="display h-hero">
               {h.titleA} <em>{h.titleEm}</em> {h.titleB}
             </h1>
-            <p className="lead reveal">{h.sub}</p>
-            <div className="hero-actions reveal">
+            <p className="lead">{h.sub}</p>
+            <div className="hero-actions">
               <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}`}>
                 {h.primary} <Arrow />
               </a>
@@ -34,12 +34,12 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <div className="reveal">
+          <div>
             <Figure name="hero" alt={c.imageAlt.hero} label="01 · Hero" ratio="1 / 1" priority />
           </div>
         </div>
 
-        <dl className="facts reveal">
+        <dl className="facts">
           {h.facts.map((f) => (
             <div key={f.k}>
               <dt>{f.k}</dt>
@@ -47,7 +47,7 @@ export function Hero() {
             </div>
           ))}
         </dl>
-        <p className="hero-note reveal">{h.note}</p>
+        <p className="hero-note">{h.note}</p>
       </div>
     </section>
   );
@@ -108,7 +108,7 @@ export function CourseCreators() {
           {x.paths.map((p, i) => (
             <div className="path" key={p.title}>
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <h4>{p.title}</h4>
+              <h3>{p.title}</h3>
               <p>{p.text}</p>
             </div>
           ))}
@@ -167,7 +167,7 @@ export function MetaAds() {
           {x.pillars.map((p, i) => (
             <div className="pillar" key={p.title}>
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <h4>{p.title}</h4>
+              <h3>{p.title}</h3>
               <p>{p.text}</p>
             </div>
           ))}
@@ -276,7 +276,7 @@ export function Process() {
         <ol className="steps reveal">
           {x.steps.map((s) => (
             <li key={s.title}>
-              <h4>{s.title}</h4>
+              <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>
           ))}
