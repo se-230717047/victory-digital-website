@@ -13,9 +13,13 @@ import {
   FAQ,
   Footer,
 } from "@/components/site/Sections";
-import { useReveal, useSite } from "@/components/site/ui";
+import { SiteProvider, useReveal, useSite } from "@/components/site/ui";
 
 export default function Home() {
+  return <SiteProvider><HomeContent /></SiteProvider>;
+}
+
+function HomeContent() {
   const { locale } = useSite();
   useReveal(locale);
 

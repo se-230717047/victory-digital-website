@@ -13,7 +13,7 @@ function Title({ a, em, b, className = "h-section" }: { a: string; em: string; b
 }
 
 export function Hero() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const h = c.hero;
   return (
     <section className="hero" id="top">
@@ -26,7 +26,7 @@ export function Hero() {
             </h1>
             <p className="lead">{h.sub}</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}`}>
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("other")}>
                 {h.primary} <Arrow />
               </a>
               <a className="btn" href="#services">
@@ -85,7 +85,7 @@ export function ServiceIndex() {
 }
 
 export function CourseCreators() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const x = c.course;
   return (
     <section className="section" id="course-creators">
@@ -134,7 +134,7 @@ export function CourseCreators() {
             <p>{x.priceText}</p>
             <p className="fit">{x.fit}</p>
             <div>
-              <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}?subject=Course%20growth`}>
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("course-creators")}>
                 {x.cta} <Arrow />
               </a>
             </div>
@@ -146,7 +146,7 @@ export function CourseCreators() {
 }
 
 export function MetaAds() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const x = c.meta_ads;
   return (
     <section className="section" id="meta-ads">
@@ -175,13 +175,16 @@ export function MetaAds() {
         <p className="fit row-gap reveal" style={{ borderTop: 0, paddingTop: 0, marginTop: 40 }}>
           {x.for}
         </p>
+        <div className="reveal">
+          <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("meta-ads")}>{x.cta} <Arrow /></a>
+        </div>
       </div>
     </section>
   );
 }
 
 export function AISystems() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const x = c.ai;
   return (
     <section className="section" id="ai-systems">
@@ -218,7 +221,7 @@ export function AISystems() {
               ))}
             </ul>
             <div style={{ marginTop: 32 }}>
-              <a className="btn btn-primary" href={`mailto:${CONTACT_EMAIL}?subject=AI%20workflow`}>
+              <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("ai-systems")}>
                 {x.cta} <Arrow />
               </a>
             </div>
@@ -234,7 +237,7 @@ export function AISystems() {
 }
 
 export function LocalSEO() {
-  const { c } = useSite();
+  const { c, setSelectedService } = useSite();
   const x = c.seo;
   return (
     <section className="section seo" id="local-seo">
@@ -247,6 +250,9 @@ export function LocalSEO() {
           <p className="lead reveal" style={{ marginTop: 28 }}>
             {x.lead}
           </p>
+          <div className="reveal" style={{ marginTop: 32 }}>
+            <a className="btn btn-primary" href="#contact" onClick={() => setSelectedService("local-seo")}>{x.cta} <Arrow /></a>
+          </div>
         </div>
         <ul className="check-list reveal">
           {x.points.map((p) => (

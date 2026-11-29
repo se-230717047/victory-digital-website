@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { SERVICES } from "@/lib/services";
 
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 200;
@@ -132,12 +133,14 @@ export async function POST(req: NextRequest) {
         const rawName = payload.name;
         const rawEmail = payload.email;
         const rawBusinessType = payload.businessType ?? "";
+        const rawService = payload.service;
         const rawMessage = payload.message;
 
         if (
             typeof rawName !== "string" ||
             typeof rawEmail !== "string" ||
             typeof rawBusinessType !== "string" ||
+            typeof rawService !== "string" ||
             typeof rawMessage !== "string"
         ) {
             return NextResponse.json(
@@ -149,6 +152,7 @@ export async function POST(req: NextRequest) {
         const name = rawName.trim();
         const email = rawEmail.trim();
         const businessType = rawBusinessType.trim();
+        const service = rawService.trim();
         const message = rawMessage.trim();
 
         if (!name || !email || !message) {
@@ -175,6 +179,10 @@ export async function POST(req: NextRequest) {
                 { error: "Geçerli bir e-posta adresi girin." },
                 { status: 400 }
             );
+        }
+
+        if (!(SERVICES as readonly string[]).includes(service)) {
+            return NextResponse.json({ error: "Geçersiz hizmet." }, { status: 400 });
         }
 
         const smtpHost = process.env.SMTP_HOST?.trim();
@@ -216,6 +224,7 @@ export async function POST(req: NextRequest) {
         <p><strong>Ad Soyad:</strong> ${escapeHtml(name)}</p>
         <p><strong>E-posta:</strong> ${escapeHtml(email)}</p>
         <p><strong>İşletme Türü:</strong> ${businessType ? escapeHtml(businessType) : "Belirtilmedi"}</p>
+        <p><strong>Hizmet:</strong> ${escapeHtml(service)}</p>
         <p><strong>Mesaj:</strong></p>
         <p>${safeHtmlMessage}</p>
       `,

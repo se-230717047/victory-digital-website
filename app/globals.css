@@ -1209,6 +1209,7 @@ a {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   background: transparent;
@@ -1219,6 +1220,11 @@ a {
   padding: 8px 0 12px;
   border-radius: 0;
   transition: border-color 0.2s;
+}
+
+.field select option {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .field textarea {
@@ -1232,6 +1238,7 @@ a {
 }
 
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: 2px solid #9aa4ff;
   outline-offset: 4px;

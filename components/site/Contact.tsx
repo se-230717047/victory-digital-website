@@ -1,16 +1,32 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSite, Arrow } from "./ui";
 import { CONTACT_EMAIL } from "@/lib/site-content";
+import { SERVICES, type Service } from "@/lib/services";
 
 type Status = "idle" | "loading" | "ok" | "err";
 
 export default function Contact() {
-  const { c } = useSite();
+  const { c, selectedService, setSelectedService } = useSite();
   const x = c.contact;
   const [form, setForm] = useState({ name: "", email: "", businessType: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
+
+  async function copyEmail() {
+    try {
+      if (!navigator.clipboard?.writeText) return;
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access may be unavailable or denied.
+    }
+  }
 
   const set = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -22,7 +38,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, service: selectedService }),
       });
       if (!res.ok) throw new Error();
       setStatus("ok");
@@ -44,6 +60,9 @@ export default function Contact() {
           <a className="contact-mail reveal" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
+          <button className="btn" type="button" onClick={copyEmail} style={{ marginLeft: 12 }} aria-live="polite">
+            {copied ? x.copied : x.copy}
+          </button>
           <div className="contact-meta reveal">
             <span className="mono">{x.locationLabel}</span>
             <span>{x.location}</span>
@@ -102,6 +121,12 @@ export default function Contact() {
             </div>
           </div>
           <div className="field">
+            <label htmlFor="f-service">{x.service}</label>
+            <select id="f-service" name="service" value={selectedService} onChange={(e) => setSelectedService(e.target.value as Service)}>
+              {SERVICES.map((service) => <option key={service} value={service}>{x.services[service]}</option>)}
+            </select>
+          </div>
+          <div className="field">
             <label htmlFor="f-business">{x.business}</label>
             <input
               id="f-business"
@@ -132,6 +157,7 @@ export default function Contact() {
           <p className={`form-status ${status === "ok" ? "ok" : status === "err" ? "err" : ""}`} aria-live="polite">
             {status === "ok" ? x.sent : status === "err" ? x.error : ""}
           </p>
+          <p className="form-status">{x.replyNote}</p>
         </form>
       </div>
     </section>
